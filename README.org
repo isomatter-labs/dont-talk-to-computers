@@ -1,0 +1,41 @@
+#+TITLE: dont-talk-to-computers
+#+AUTHOR: M Cooper Healy
+
+Give terminal-like buffers a distinct face, so they feel different from your code buffers.
+
+* Installation
+
+#+begin_src emacs-lisp
+(use-package dont-talk-to-computers
+  :vc (:url "https://github.com/isomatter-labs/dont-talk-to-computers" :rev :newest)
+  :ensure t
+  :config
+  (dont-talk-to-computers-mode 1))
+#+end_src
+
+* Configuration
+
+| Variable                              | Default                          | Description                              |
+|---------------------------------------+----------------------------------+------------------------------------------|
+| =dont-talk-to-computers-modes=        | vterm, comint, eshell, erc, etc. | Mode hooks to apply the terminal face to |
+| =dont-talk-to-computers-echo-area=    | =t=                              | Whether to restyle the echo area         |
+
+The face itself is a =defface=:
+
+#+begin_src emacs-lisp
+(set-face-attribute 'dont-talk-to-computers-face nil
+                    :font "VGA Medium"
+                    :height 150)
+#+end_src
+
+Or via =M-x customize-face RET dont-talk-to-computers-face=.
+
+* Tests
+
+#+begin_src shell
+emacs -batch -l dont-talk-to-computers.el -l dont-talk-to-computers-test.el -f ert-run-tests-batch-and-exit
+#+end_src
+
+* License
+
+GPL-3.0
